@@ -1,0 +1,282 @@
+:root {
+  color-scheme: dark;
+  --bg-start: #07080f;
+  --bg-end: #131727;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f8fbff;
+  --text-secondary: rgba(248, 251, 255, 0.65);
+  --text-muted: rgba(248, 251, 255, 0.45);
+  --accent-cyan: #00d4ff;
+  --accent-purple: #8b5cf6;
+  --accent-pink: #ff5caf;
+  --shadow: 0 42px 110px rgba(0, 0, 0, 0.38);
+  --button-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.18), transparent 16%),
+              radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.2), transparent 18%),
+              linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.calculator-card {
+  width: 100%;
+  padding: 32px;
+  border-radius: 38px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(26px);
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 15%, rgba(0, 212, 255, 0.12), transparent 18%),
+              radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.12), transparent 18%);
+  pointer-events: none;
+}
+
+.calculator-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.08), transparent 22%),
+              radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.08), transparent 18%);
+  pointer-events: none;
+}
+
+.calc-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+.calc-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.calculator-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.calculator-title span {
+  color: var(--accent-cyan);
+}
+
+.calculator-tag {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.screen-panel {
+  position: relative;
+  z-index: 1;
+  min-height: 150px;
+  padding: 26px 26px 20px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 22px 40px rgba(0,0,0,0.1);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.screen-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255,255,255,0.18), transparent 55%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.screen-secondary {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  color: var(--text-secondary);
+  text-align: right;
+  letter-spacing: 0.02em;
+}
+
+.screen-primary {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 6vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-align: right;
+  margin-top: 10px;
+  word-wrap: break-word;
+}
+
+.button-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(64px, auto);
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.function-btn {
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.09);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+.function-btn:hover {
+  background: rgba(139, 92, 246, 0.16);
+}
+
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  min-height: 64px;
+  border-radius: 22px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: var(--button-shadow);
+  position: relative;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.25), transparent 40%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.btn:hover::after {
+  opacity: 0.25;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 26px 46px rgba(0, 0, 0, 0.24), 0 0 28px rgba(0, 212, 255, 0.08);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+}
+
+.operator-btn {
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.16);
+}
+
+.operator-btn:hover {
+  background: rgba(0, 212, 255, 0.16);
+}
+
+.action-btn {
+  color: var(--text-secondary);
+  backdrop-filter: blur(6px);
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.equal-btn {
+  grid-column: span 1;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  box-shadow: 0 24px 56px rgba(0, 212, 255, 0.34);
+}
+
+.equal-btn:hover {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+}
+
+.equal-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 28px 58px rgba(0, 212, 255, 0.34), 0 0 24px rgba(139, 92, 246, 0.2);
+}
+
+.zero-btn {
+  grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+  .calculator-card {
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .screen-panel {
+    min-height: 118px;
+    padding: 18px;
+  }
+  .button-grid {
+    gap: 12px;
+  }
+  .btn {
+    min-height: 58px;
+    border-radius: 18px;
+    font-size: 1rem;
+  }
+}
